@@ -1,0 +1,13 @@
+﻿namespace NeedfulThings.Domain.Entities;
+
+public class SellerItem
+{
+    public int SellerId { get; set; }
+    public Seller? Seller { get; set; }
+
+    public int BookId { get; set; }
+    public Book? Book { get; set; }
+
+    public int QuantityInStock { get; set; }
+    public decimal Price { get; set; }
+}
