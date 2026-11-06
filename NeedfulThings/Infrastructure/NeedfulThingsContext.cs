@@ -22,5 +22,8 @@ public class NeedfulThingsContext(DbContextOptions<NeedfulThingsContext> options
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfiguration(new WeatherForecastConfiguration());
         modelBuilder.ApplyConfiguration(new RegionConfiguration());
+        modelBuilder.ApplyConfiguration(new SellerItemConfiguration());
+        modelBuilder.ApplyConfiguration(new SubjectConfiguration());
+        modelBuilder.ApplyConfiguration(new AuthorConfiguration());
     }
 }
