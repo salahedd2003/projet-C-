@@ -8,7 +8,7 @@ namespace NeedfulThings.Infrastructure.Configurations
     {
         public void Configure(EntityTypeBuilder<Subject> builder)
         {
-            builder.ToTable("subject");
+            builder.ToTable("subjects");
             builder.HasKey(x => x.Id);
             builder.Property(x => x.Id)
                 .HasColumnName("id").
@@ -16,7 +16,7 @@ namespace NeedfulThings.Infrastructure.Configurations
             builder.Property(x=> x.Name).HasColumnName("name")
                 .IsRequired().
                 HasMaxLength(50);
-            builder.HasIndex(x => x.Id).IsUnique();
+            builder.HasIndex(x => x.Name).IsUnique();
         }
     }
 }

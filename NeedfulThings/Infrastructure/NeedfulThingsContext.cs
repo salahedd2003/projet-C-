@@ -25,5 +25,10 @@ public class NeedfulThingsContext(DbContextOptions<NeedfulThingsContext> options
         modelBuilder.ApplyConfiguration(new SellerItemConfiguration());
         modelBuilder.ApplyConfiguration(new SubjectConfiguration());
         modelBuilder.ApplyConfiguration(new AuthorConfiguration());
+        modelBuilder.ApplyConfiguration(new BookConfiguration());
+        modelBuilder.ApplyConfiguration(new ClientConfiguration());
+        modelBuilder.ApplyConfiguration(new CaddyConfiguration());
+        modelBuilder.ApplyConfiguration(new CaddyItemConfiguration());
+        modelBuilder.ApplyConfiguration(new SellerConfiguration());
     }
 }

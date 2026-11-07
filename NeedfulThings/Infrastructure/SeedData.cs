@@ -10,7 +10,7 @@ public static class SeedData
         if (context == null) throw new ArgumentNullException(nameof(context));
 
         // Ensure database created (works for InMemory and relational providers)
-        context.Database.EnsureCreated();
+        context.Database.Migrate();
 
         if (context.Regions.Any())
         {

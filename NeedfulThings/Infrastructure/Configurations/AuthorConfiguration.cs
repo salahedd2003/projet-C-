@@ -12,7 +12,7 @@ namespace NeedfulThings.Infrastructure.Configurations
             builder.HasKey(a => a.Id);
             builder.Property(a => a.Id).HasColumnName("id").ValueGeneratedOnAdd();
             builder.Property(a => a.BirthDate).HasColumnName("birth_date").IsRequired();
-            builder.Property(a => a.LastName).HasColumnName("laste_name").HasMaxLength(50).IsRequired();
+            builder.Property(a => a.LastName).HasColumnName("last_name").HasMaxLength(50).IsRequired();
             builder.Property(a => a.FirstName).HasColumnName("first_name").HasMaxLength(50).IsRequired();
         }
     }
