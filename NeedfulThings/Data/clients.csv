@@ -1,0 +1,7 @@
+id,last_name,first_name,email,address,postal_code,city,country,phone
+1,Dupont,Marie,marie.dupont@mail.be,Rue Neuve 12,1000,Bruxelles,Belgique,0470123456
+2,Janssens,Lucas,lucas.janssens@mail.be,Meir 45,2000,Anvers,Belgique,0485987654
+3,Benali,Yasmine,yasmine.benali@mail.be,Rue de la Station 8,4000,Liège,Belgique,
+4,Peeters,Sofie,sofie.peeters@mail.be,Veldstraat 3,9000,Gand,Belgique,0499112233
+5,Leroy,Antoine,antoine.leroy@mail.fr,Rue Nationale 77,59000,Lille,France,0612345678
+6,El Amrani,Karim,karim.elamrani@mail.be,Avenue Louise 210,1050,Ixelles,Belgique,0476554433

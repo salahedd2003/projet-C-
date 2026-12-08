@@ -20,7 +20,7 @@ builder.Services.AddSingleton<NeedfulThings.Application.Mappers.WeatherMapper>()
 //Ajouter les service au DI
 builder.Services.AddScoped<NeedfulThings.Application.Services.WeatherService>();
 //Ajouter les repositories au DI
-var connectionString = builder.Configuration.GetConnectionString("BazaarConnection");
+var connectionString = builder.Configuration.GetConnectionString("BdString");
 builder.Services.AddDbContext<NeedfulThingsContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddScoped<IWeatherForecastRepository, WeatherForecastRepository>();

@@ -2,6 +2,7 @@ using NeedfulThings.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 
+
 namespace NeedfulThings.Infrastructure;
 
 public static class SeedData
@@ -14,6 +15,9 @@ public static class SeedData
         context.Database.Migrate();
 
         SeedCatalogue(context);
+        SeedClients(context);
+        SeedSellers(context);
+        SeedCaddies(context);
 
         if (context.Regions.Any())
         {
@@ -53,7 +57,7 @@ public static class SeedData
 
     private static void SeedCatalogue(NeedfulThingsContext context)
     {
-        if (context.Subjects.Any())
+        if (context.Authors.Any())
             return;
 
         var subjects = new Dictionary<int, Subject>();
@@ -99,6 +103,127 @@ public static class SeedData
         context.Books.AddRange(books);
         context.SaveChanges();
     }
+
+    private static void SeedClients(NeedfulThingsContext context)
+    {
+
+        if (context.Clients.Any())
+            return;
+
+        var clients = new List<Client>();
+        foreach (var line in ReadCsv("clients.csv"))
+        { 
+            var columns = line.Split(",");
+            string? nGSM;
+            if (columns[8] == "")
+                 nGSM = null;
+            else
+                nGSM = columns[8];
+
+
+            clients.Add(new Client {
+                LastName = columns[1],
+                FirstName = columns[2],
+                Email = columns[3],
+                Address = columns[4],
+                PostalCode = columns[5],
+                City = columns[6],
+                Country = columns[7],
+                Phone = nGSM
+             
+                });
+        }
+
+        context.Clients.AddRange(clients);
+        context.SaveChanges();
+    }
+
+    private static void SeedSellers(NeedfulThingsContext context)
+    {
+        if (context.Sellers.Any())
+            return;
+
+
+        var sellers = new Dictionary<int, Seller>();
+        foreach (var line in ReadCsv("sellers.csv"))
+        {
+
+            var columns = line.Split(",");
+            var csvId = int.Parse(columns[0]);
+            sellers[csvId] = new Seller { Name = columns[1], Tva = columns[2] };
+
+        }
+
+        var books = context.Books.ToDictionary(b => b.Isbn);
+
+        var sellerItems = new List<SellerItem>();
+        foreach (var line in ReadCsv("seller_items.csv"))
+        {
+            var columns = line.Split(',');
+            sellerItems.Add(new SellerItem
+            {
+                Seller = sellers[int.Parse(columns[0])],
+                Book = books[columns[1]],
+                QuantityInStock = int.Parse(columns[2]),
+                Price = decimal.Parse(columns[3], CultureInfo.InvariantCulture)
+            });
+
+
+        }           
+            context.Sellers.AddRange(sellers.Values);
+            context.SellerItems.AddRange(sellerItems);
+            context.SaveChanges();
+
+    }
+
+    private static void SeedCaddies (NeedfulThingsContext context) 
+    {
+
+        if (context.Caddies.Any())
+            return;
+
+        var clients = context.Clients.ToDictionary(c => c.Email);
+        var books = context.Books.ToDictionary (b => b.Isbn);
+
+        var caddies = new Dictionary<int, Caddy> ();
+        foreach(var line in ReadCsv("caddies.csv"))
+        {
+            var columns = line.Split(",");
+            var CsvId = int.Parse(columns[0]);
+            caddies[CsvId] = new Caddy
+            {
+
+                Client = clients[columns[1]],
+                Date = DateTime.Parse(columns[2], CultureInfo.InvariantCulture),
+                Payed = bool.Parse(columns[3]),
+                Amount = 0
+
+            };
+        }
+
+        var caddyitems = new List<CaddyItem>();
+        foreach( var line in ReadCsv("caddy_items.csv")) 
+        {
+
+            var columns = line.Split(",");
+            var caddy = caddies[int.Parse(columns[0])];
+            var book = books[columns[1]];
+            var quantity = int.Parse(columns[2]);
+
+            caddyitems.Add(new CaddyItem {
+                Quantity = quantity,
+                Caddy = caddy,
+                Book = book
+            });
+            caddy.Amount += quantity * book.Price;
+        
+        }
+        context.Caddies.AddRange(caddies.Values);
+        context.CaddyItems.AddRange(caddyitems);
+        context.SaveChanges();
+
+    }
+
 
     private static IEnumerable<string> ReadCsv(string fileName)
     {
