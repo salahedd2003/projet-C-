@@ -8,7 +8,9 @@ namespace NeedfulThings.Infrastructure.Repositories
     {
         public async Task<int> AddSubject(Subject subject)
         {
-            throw new NotImplementedException();
+            await context.Subjects.AddAsync(subject);
+            await context.SaveChangesAsync();
+            return subject.Id;
         }
 
         public async Task<IEnumerable<Subject>> GetAllAsync()
@@ -18,13 +20,15 @@ namespace NeedfulThings.Infrastructure.Repositories
 
         public async Task<IEnumerable<Book>> GetBooks(int subjectId)
         {
-            return await context.Subjects.FirstOrDefault(d => d.Id = subjectId).Include(d => d.Books);
+            return await context.Books.
+                Where(b => b.SubjectId == subjectId).
+                OrderBy(b => b.Title).ToListAsync();
         }
 
         public async Task<Subject?> GetById(int id)
         {
             return await context.Subjects
-                .FirstOrDefault(t => t.Id = id);
+                .FirstOrDefaultAsync(t => t.Id == id);
         }
     }
 }

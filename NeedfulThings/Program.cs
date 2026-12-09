@@ -4,6 +4,8 @@ using NeedfulThings.Infrastructure;
 using NeedfulThings.Infrastructure.Repositories;
 using Scalar.AspNetCore;
 using NeedfulThings.Domain.Repositories;
+using NeedfulThings.Application.Mappers;
+using NeedfulThings.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,13 +19,18 @@ builder.Services.AddOpenApi();
 
 //Ajouter les Mappers au DI
 builder.Services.AddSingleton<NeedfulThings.Application.Mappers.WeatherMapper>();
+builder.Services.AddSingleton<SubjectMapper>();
+builder.Services.AddSingleton<BookMapper>();
 //Ajouter les service au DI
 builder.Services.AddScoped<NeedfulThings.Application.Services.WeatherService>();
+builder.Services.AddScoped<NeedfulThings.Application.Services.WeatherService>();
+builder.Services.AddScoped<SubjectService>();
 //Ajouter les repositories au DI
 var connectionString = builder.Configuration.GetConnectionString("BdString");
 builder.Services.AddDbContext<NeedfulThingsContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddScoped<IWeatherForecastRepository, WeatherForecastRepository>();
+builder.Services.AddScoped<ISubjectRepository, SubjectRepository>();
 
 var app = builder.Build();
 
