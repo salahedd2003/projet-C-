@@ -6,13 +6,7 @@ namespace NeedfulThings.Infrastructure.Repositories
 {
     public class SubjectRepository(NeedfulThingsContext context) : ISubjectRepository
     {
-        public async Task<int> AddSubject(Subject subject)
-        {
-            await context.Subjects.AddAsync(subject);
-            await context.SaveChangesAsync();
-            return subject.Id;
-        }
-
+     
         public async Task<IEnumerable<Subject>> GetAllAsync()
         {
             return await context.Subjects.OrderBy(n => n.Name).ToListAsync();
