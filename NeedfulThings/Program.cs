@@ -23,12 +23,14 @@ builder.Services.AddSingleton<SubjectMapper>();
 builder.Services.AddSingleton<BookMapper>();
 builder.Services.AddSingleton<AuthorMapper>();
 builder.Services.AddSingleton<ClientMapper>();
+builder.Services.AddSingleton<SellerMapper>();
 //Ajouter les service au DI
 builder.Services.AddScoped<NeedfulThings.Application.Services.WeatherService>();
 builder.Services.AddScoped<NeedfulThings.Application.Services.WeatherService>();
 builder.Services.AddScoped<SubjectService>();
 builder.Services.AddScoped<AuthorService>();
 builder.Services.AddScoped<ClientService>();
+builder.Services.AddScoped<SellerService>();
 //Ajouter les repositories au DI
 var connectionString = builder.Configuration.GetConnectionString("BdString");
 builder.Services.AddDbContext<NeedfulThingsContext>(options =>
@@ -37,6 +39,7 @@ builder.Services.AddScoped<IWeatherForecastRepository, WeatherForecastRepository
 builder.Services.AddScoped<ISubjectRepository, SubjectRepository>();
 builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
 builder.Services.AddScoped<IClientRepository, ClientRepository>();
+builder.Services.AddScoped<ISellerRepository, SellerRepository>();
 
 var app = builder.Build();
 
