@@ -8,5 +8,6 @@ namespace NeedfulThings.Application.Mappers
     public partial class BookMapper
     {
         public partial BookDto ToDto(Book entity);
+        public partial Book ToEntity(BookCreateDto dto);
     }
 }
