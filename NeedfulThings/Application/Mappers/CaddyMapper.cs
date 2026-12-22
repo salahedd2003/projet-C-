@@ -8,5 +8,6 @@ namespace NeedfulThings.Application.Mappers
     public partial class CaddyMapper
     {
         public partial CaddyDto ToDto(Caddy caddy);
+        public partial CaddyItemDto ToDto(CaddyItem caddyItem);
     }
 }

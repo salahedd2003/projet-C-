@@ -33,6 +33,7 @@ builder.Services.AddScoped<AuthorService>();
 builder.Services.AddScoped<ClientService>();
 builder.Services.AddScoped<SellerService>();
 builder.Services.AddScoped<BookService>();
+builder.Services.AddScoped<CaddyService>();
 //Ajouter les repositories au DI
 var connectionString = builder.Configuration.GetConnectionString("BdString");
 builder.Services.AddDbContext<NeedfulThingsContext>(options =>
@@ -43,6 +44,7 @@ builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
 builder.Services.AddScoped<IClientRepository, ClientRepository>();
 builder.Services.AddScoped<ISellerRepository, SellerRepository>();
 builder.Services.AddScoped<IBookRepository, BookRepository>();
+builder.Services.AddScoped<ICaddyRepository, CaddyRepository>();
 
 var app = builder.Build();
 

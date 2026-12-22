@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Humanizer;
+using Microsoft.AspNetCore.Mvc;
 using NeedfulThings.Application.DTOs;
 using NeedfulThings.Application.Services;
 
@@ -6,7 +7,7 @@ namespace NeedfulThings.Presentation.Controllers
 {
     [ApiController]
     [Route("api/clients")]
-    public class ClientController(ClientService cservice) : ControllerBase
+    public class ClientController(ClientService cservice, CaddyService caddyService) : ControllerBase
     {
         [HttpGet]
         public async Task<ActionResult<IEnumerable<ClientDto>>> GetAll()
@@ -82,6 +83,43 @@ namespace NeedfulThings.Presentation.Controllers
             }
 
         }
+        [HttpGet("{id}/caddies")]
+        public async Task<ActionResult> GetClientCaddies(int id, DateTime? from, DateTime? to, bool? payed) 
+        {
+            try
+            {
+                var caddies = await caddyService.GetClientCaddies(id, from, to, payed);
+                if (caddies == null)
+                    return NotFound();
+
+                return Ok(caddies);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+
+            }
+        }
+        [HttpPost("{id}/caddies")]
+        public async Task<ActionResult> AddClientCaddy(int id) 
+        {
+
+            var added = await caddyService.AddClientCaddy(id);
+            if(added == null)
+                return NotFound();
+
+            return CreatedAtAction(nameof(GetById), new { Id = added.Id }, added);
+
+        }
+        [HttpGet("{id}/books")]
+        public async Task<ActionResult<IEnumerable<BookDto>?>> GetClientBooks(int id) 
+        {
+            var books = await caddyService.GetClientBooks(id);
+            if (books == null)
+                return NotFound();
+
+            return Ok(books);
+        } 
 
     }
 }

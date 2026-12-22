@@ -1,0 +1,404 @@
+@host = https://localhost:7006
+
+### Subjects - liste
+GET {{host}}/api/subjects
+
+### Subjects - par id
+GET {{host}}/api/subjects/1
+
+### Subjects - 404
+GET {{host}}/api/subjects/999
+
+### Subjects - livres d'un sujet
+GET {{host}}/api/subjects/1/books
+
+
+### Authors - liste
+GET {{host}}/api/authors
+
+### Authors - par id
+GET {{host}}/api/authors/1
+
+### Authors - livres d'un auteur
+GET {{host}}/api/authors/1/books
+
+### Authors - creation
+POST {{host}}/api/authors
+Content-Type: application/json
+
+{
+  "lastName": "Camus",
+  "firstName": "Albert",
+  "birthDate": "1913-11-07"
+}
+
+### Authors - creation invalide (400)
+POST {{host}}/api/authors
+Content-Type: application/json
+
+{
+  "lastName": "",
+  "firstName": "Albert",
+  "birthDate": "1913-11-07"
+}
+
+### Authors - modification
+PUT {{host}}/api/authors/1
+Content-Type: application/json
+
+{
+  "lastName": "Hugo",
+  "firstName": "Victor",
+  "birthDate": "1802-02-26"
+}
+
+
+### Books - liste
+GET {{host}}/api/books
+
+### Books - filtres auteur + en stock
+GET {{host}}/api/books?authorId=1&inStock=true
+
+### Books - filtres sujet + prix
+GET {{host}}/api/books?subjectId=1&minPrice=10&maxPrice=25
+
+### Books - hors stock
+GET {{host}}/api/books?inStock=false
+
+### Books - par id
+GET {{host}}/api/books/1
+
+### Books - 404
+GET {{host}}/api/books/999
+
+### Books - creation
+POST {{host}}/api/books
+Content-Type: application/json
+
+{
+  "title": "L'Etranger",
+  "isbn": "9782000000990",
+  "pageCount": 184,
+  "stockQuantity": 10,
+  "price": 9.90,
+  "publishYear": 1942,
+  "authorId": 1,
+  "subjectId": 1
+}
+
+### Books - ISBN invalide (400)
+POST {{host}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Livre test",
+  "isbn": "9782000000999",
+  "pageCount": 100,
+  "stockQuantity": 5,
+  "price": 10.00,
+  "publishYear": 2000,
+  "authorId": 1,
+  "subjectId": 1
+}
+
+### Books - ISBN deja existant (409)
+POST {{host}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Doublon",
+  "isbn": "9782000000013",
+  "pageCount": 100,
+  "stockQuantity": 5,
+  "price": 10.00,
+  "publishYear": 2000,
+  "authorId": 1,
+  "subjectId": 1
+}
+
+### Books - auteur inexistant (400)
+POST {{host}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Livre orphelin",
+  "isbn": "9782000001003",
+  "pageCount": 100,
+  "stockQuantity": 5,
+  "price": 10.00,
+  "publishYear": 2000,
+  "authorId": 999,
+  "subjectId": 1
+}
+
+### Books - modification
+PUT {{host}}/api/books/31
+Content-Type: application/json
+
+{
+  "title": "L'Etranger (edition poche)",
+  "isbn": "9782000000990",
+  "pageCount": 190,
+  "stockQuantity": 12,
+  "price": 8.50,
+  "publishYear": 1942,
+  "authorId": 1,
+  "subjectId": 1
+}
+
+### Books - modification de l'ISBN refusee (400)
+PUT {{host}}/api/books/31
+Content-Type: application/json
+
+{
+  "title": "L'Etranger",
+  "isbn": "9782000001003",
+  "pageCount": 190,
+  "stockQuantity": 12,
+  "price": 8.50,
+  "publishYear": 1942,
+  "authorId": 1,
+  "subjectId": 1
+}
+
+### Books - auteur du livre
+GET {{host}}/api/books/1/author
+
+### Books - changer l'auteur
+PUT {{host}}/api/books/31/author
+Content-Type: application/json
+
+{
+  "authorId": 2
+}
+
+### Books - sujet du livre
+GET {{host}}/api/books/1/subject
+
+### Books - changer le sujet
+PUT {{host}}/api/books/31/subject
+Content-Type: application/json
+
+{
+  "subjectId": 2
+}
+
+### Books - caddies contenant le livre
+GET {{host}}/api/books/11/caddies
+
+### Books - vendeurs proposant le livre
+GET {{host}}/api/books/1/sellers
+
+### Books - suppression refusee, livre utilise (409)
+DELETE {{host}}/api/books/11
+
+### Books - suppression
+DELETE {{host}}/api/books/31
+
+
+### Clients - liste
+GET {{host}}/api/clients
+
+### Clients - par id
+GET {{host}}/api/clients/1
+
+### Clients - creation
+POST {{host}}/api/clients
+Content-Type: application/json
+
+{
+  "lastName": "Benali",
+  "firstName": "Sofia",
+  "email": "sofia.benali@mail.be",
+  "address": "Rue de la Loi 12",
+  "postalCode": "1000",
+  "city": "Bruxelles",
+  "country": "Belgique",
+  "phone": "0470123456"
+}
+
+### Clients - email deja utilise (409)
+POST {{host}}/api/clients
+Content-Type: application/json
+
+{
+  "lastName": "Doublon",
+  "firstName": "Test",
+  "email": "sofia.benali@mail.be",
+  "address": "Rue Test 1",
+  "postalCode": "4000",
+  "city": "Liege",
+  "country": "Belgique",
+  "phone": null
+}
+
+### Clients - modification
+PUT {{host}}/api/clients/7
+Content-Type: application/json
+
+{
+  "lastName": "Benali",
+  "firstName": "Sofia",
+  "email": "sofia.benali@mail.be",
+  "address": "Avenue Louise 50",
+  "postalCode": "1050",
+  "city": "Ixelles",
+  "country": "Belgique",
+  "phone": "0470123456"
+}
+
+### Clients - suppression refusee, client avec caddies (409)
+DELETE {{host}}/api/clients/1
+
+### Clients - suppression
+DELETE {{host}}/api/clients/7
+
+### Clients - caddies d'un client
+GET {{host}}/api/clients/1/caddies
+
+### Clients - caddies payes d'un client
+GET {{host}}/api/clients/1/caddies?payed=true
+
+### Clients - dates incoherentes (400)
+GET {{host}}/api/clients/1/caddies?from=2026-12-31&to=2026-01-01
+
+### Clients - livres achetes
+GET {{host}}/api/clients/1/books
+
+### Clients - nouveau caddy
+POST {{host}}/api/clients/6/caddies
+
+
+### Caddies - liste
+GET {{host}}/api/caddies
+
+### Caddies - filtres
+GET {{host}}/api/caddies?payed=false&from=2026-01-01
+
+### Caddies - par id
+GET {{host}}/api/caddies/1
+
+### Caddies - client du caddy
+GET {{host}}/api/caddies/1/client
+
+### Caddies - articles du caddy
+GET {{host}}/api/caddies/1/items
+
+### Caddies - caddy vide
+GET {{host}}/api/caddies/3/items
+
+### Caddies - ajout d'un article
+POST {{host}}/api/caddies/11/items
+Content-Type: application/json
+
+{
+  "bookId": 2,
+  "quantity": 2
+}
+
+### Caddies - livre deja dans le caddy (409)
+POST {{host}}/api/caddies/11/items
+Content-Type: application/json
+
+{
+  "bookId": 2,
+  "quantity": 1
+}
+
+### Caddies - quantite invalide (400)
+POST {{host}}/api/caddies/11/items
+Content-Type: application/json
+
+{
+  "bookId": 3,
+  "quantity": 0
+}
+
+### Caddies - ajout dans un caddy paye (409)
+POST {{host}}/api/caddies/1/items
+Content-Type: application/json
+
+{
+  "bookId": 5,
+  "quantity": 1
+}
+
+### Caddies - modification de la quantite
+PUT {{host}}/api/caddies/11/items/2
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### Caddies - verifier le montant
+GET {{host}}/api/caddies/11
+
+### Caddies - paiement d'un caddy vide (409)
+POST {{host}}/api/caddies/3/pay
+
+### Caddies - paiement avec stock insuffisant (409)
+POST {{host}}/api/caddies/10/pay
+
+### Caddies - paiement
+POST {{host}}/api/caddies/11/pay
+
+### Caddies - deja paye (409)
+POST {{host}}/api/caddies/11/pay
+
+### Caddies - suppression d'un caddy paye (409)
+DELETE {{host}}/api/caddies/11
+
+### Caddies - suppression d'un article
+DELETE {{host}}/api/caddies/2/items/1
+
+### Caddies - suppression d'un caddy
+DELETE {{host}}/api/caddies/3
+
+
+### Sellers - liste
+GET {{host}}/api/sellers
+
+### Sellers - par id
+GET {{host}}/api/sellers/1
+
+### Sellers - creation
+POST {{host}}/api/sellers
+Content-Type: application/json
+
+{
+  "name": "Librairie du Parc",
+  "tva": "BE0123456789"
+}
+
+### Sellers - TVA deja utilisee (409)
+POST {{host}}/api/sellers
+Content-Type: application/json
+
+{
+  "name": "Doublon",
+  "tva": "BE0123456789"
+}
+
+### Sellers - livres d'un vendeur
+GET {{host}}/api/sellers/1/books
+
+### Sellers - ajout d'un livre au vendeur
+POST {{host}}/api/sellers/4/books
+Content-Type: application/json
+
+{
+  "bookId": 1,
+  "quantityInStock": 20
+}
+
+### Sellers - modification du stock
+PUT {{host}}/api/sellers/4/books/1
+Content-Type: application/json
+
+{
+  "quantity": 15
+}
+
+### Sellers - retrait d'un livre
+DELETE {{host}}/api/sellers/4/books/1

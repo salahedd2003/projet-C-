@@ -10,11 +10,11 @@ namespace NeedfulThings.Domain.Repositories
         public Task UpdateCaddy(Caddy caddy);
         public Task DeleteCaddy(Caddy caddy);
         public Task<IEnumerable<CaddyItem>> GetCaddyItems(int caddyid);
-        public Task<int?> AddCaddyItem( CaddyItem item);
-        public Task<bool> UpdateCaddyItem(CaddyItem item);
-        public Task<bool> DeleteCaddyItem(CaddyItem item);
-        public Task<CaddyItem?> GetCaddyItem(int id);
-        public Task<IEnumerable<Book>> GetClientBook(int clientid);
+        public Task AddCaddyItem( CaddyItem item);
+        public Task UpdateCaddyItem(CaddyItem item);
+        public Task DeleteCaddyItem(CaddyItem item);
+        public Task<CaddyItem?> GetCaddyItem(int caddyid, int bookid);
+        public Task<IEnumerable<Book>> GetClientBooks(int clientid);
 
     }
 }

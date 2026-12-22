@@ -1,8 +1,8 @@
 ﻿namespace NeedfulThings.Application.DTOs
 {
-    public class CaddyDto
+    public record CaddyDto
     (
-        int id,
+        int Id,
         int ClientId,
         DateOnly Date,
         decimal Amount,
